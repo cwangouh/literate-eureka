@@ -1,0 +1,1 @@
+"""Satellite coordinates application."""

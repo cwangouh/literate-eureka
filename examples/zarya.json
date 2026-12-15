@@ -1,0 +1,21 @@
+[
+    {
+        "OBJECT_NAME": "ISS (ZARYA)",
+        "OBJECT_ID": "1998-067A",
+        "EPOCH": "2026-12-15T09:16:25.641696",
+        "MEAN_MOTION": 15.49881569,
+        "ECCENTRICITY": 0.000708,
+        "INCLINATION": 51.6314,
+        "RA_OF_ASC_NODE": 123.2927,
+        "ARG_OF_PERICENTER": 131.1337,
+        "MEAN_ANOMALY": 229.0264,
+        "EPHEMERIS_TYPE": 0,
+        "CLASSIFICATION_TYPE": "U",
+        "NORAD_CAT_ID": 25544,
+        "ELEMENT_SET_NO": 999,
+        "REV_AT_EPOCH": 59984,
+        "BSTAR": 9.8215e-5,
+        "MEAN_MOTION_DOT": 5.131e-5,
+        "MEAN_MOTION_DDOT": 0
+    }
+]
