@@ -5,14 +5,11 @@ from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from typing import Any, cast
 
-# type: ignore[import-untyped]
-from skyfield.api import EarthSatellite, load, wgs84
+from skyfield.api import EarthSatellite, load, wgs84  # type: ignore[import-untyped]
 
+from app.config import get_settings
+from app.errors import OrbitCalculationError
 from app.schemas import TLE, CalculationRequest, CalculationResponse, Coordinate, OMMInput
-
-
-class OrbitCalculationError(ValueError):
-    """SGP4 could not propagate the orbit at a requested time."""
 
 
 @lru_cache(maxsize=1)
@@ -38,7 +35,7 @@ def calculate_coordinates(request: CalculationRequest) -> CalculationResponse:
     count = (request.end -
              request.start) // timedelta(seconds=request.step_seconds) + 1
     coordinates: list[Coordinate] = []
-    batch_size = 2048
+    batch_size = get_settings().orbit_batch_size
     for offset in range(0, count, batch_size):
         timestamps = [
             request.start + timedelta(seconds=index * request.step_seconds)

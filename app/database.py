@@ -1,14 +1,13 @@
 """Asynchronous database configuration."""
 
-import os
 from collections.abc import AsyncIterator
 
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from sqlalchemy.orm import DeclarativeBase
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL", "postgresql+asyncpg://satellite:satellite@localhost:5432/satellite"
-)
+from app.config import get_settings
+
+DATABASE_URL = get_settings().database_url
 
 
 class Base(DeclarativeBase):

@@ -7,6 +7,8 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from sgp4.earth_gravity import wgs72  # type: ignore[import-untyped]
 from sgp4.io import twoline2rv, verify_checksum  # type: ignore[import-untyped]
 
+from app.error_codes import ErrorCode
+
 
 class BaseSchema(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
@@ -112,3 +114,18 @@ class CalculationResponse(BaseSchema):
     norad_id: int
     epoch: datetime
     coordinates: list[Coordinate]
+
+
+class ValidationIssue(BaseSchema):
+    location: list[str | int]
+    message: str
+
+
+class ErrorDetail(BaseSchema):
+    code: ErrorCode
+    message: str
+    details: list[ValidationIssue] | None = None
+
+
+class ErrorResponse(BaseSchema):
+    error: ErrorDetail
