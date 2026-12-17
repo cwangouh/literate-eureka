@@ -12,6 +12,16 @@ docker compose up --build
 API доступен на `http://localhost:8000`, интерактивная документация — на
 `http://localhost:8000/docs`.
 
+Также можно использовать `gmake`:
+
+```bash
+gmake up      # запуск приложения и PostgreSQL
+gmake down    # остановка приложения
+gmake ruff    # проверка Ruff
+gmake mypy    # проверка типов
+gmake pytest  # тесты с отдельной временной базой PostgreSQL
+```
+
 Для изменения настроек можно скопировать `.env.example` в `.env`. Docker Compose передаст содержимое файла приложению. Адрес встроенной БД внутри Compose — `db:5432`; если задаёте `DATABASE_URL` вручную, используйте его вместо `localhost`. Переменные `ORBIT_BATCH_SIZE` и `LOG_LEVEL` задаются в `.env` или передаются контейнеру явно. Для `DATABASE_URL` переменная оболочки имеет приоритет над `.env`.
 
 ## Примеры запросов
